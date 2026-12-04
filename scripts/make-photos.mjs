@@ -142,7 +142,7 @@ const persp = (S, y) => Math.max(0, (y - S.HY) / 600);
 const itemScale = (S, y) => 0.2 + 1.1 * persp(S, y);
 
 const FRAMES = {
-  'heavy-1': { w: 1140, x: 30, y: 18 },
+  'heavy-1': { w: 1090, x: 50, y: 30 },
   'heavy-2': { w: 830, x: 185, y: 245 },
   'medium-1': { w: 1060, x: 110, y: 55 },
   'medium-2': { w: 890, x: 60, y: 205 },
@@ -479,7 +479,7 @@ const ITEMS = {
   tyre: itemTyre,
 };
 /** Relative size per type (after perspective). */
-const SIZE = { bottle: 1, glass: 0.95, cup: 0.85, straw: 0.85, bag: 1.1, wrapper: 0.95, foambox: 1, foam: 1, cap: 1.9, fragment: 1.7, shard: 1.15, flipflop: 1, net: 1.25, rope: 1.05, buoy: 1.05, float: 0.9, can: 1.25, jug: 1.15, tyre: 1.5 };
+const SIZE = { bottle: 1, glass: 0.95, cup: 0.85, straw: 0.85, bag: 1.1, wrapper: 0.95, foambox: 1, foam: 1, cap: 1.6, fragment: 1.5, shard: 1.15, flipflop: 1, net: 1.25, rope: 1.05, buoy: 1.05, float: 0.9, can: 1.25, jug: 1.15, tyre: 1.5 };
 
 // ───────────────────────────── backdrop pieces ─────────────────────────────
 
@@ -940,9 +940,9 @@ SCENES.e = (() => {
 SCENES.f = (() => {
   const HY = 300;
   const shore = (x) => 334 + 5 * Math.sin(x / 190);
-  const dry = (x) => (x < 560 ? 327 + 0.085 * Math.pow(560 - x, 1.25) : 327);
-  const veg = (x) => 306 + Math.max(0, 540 - x) * 0.24;
-  const palms = [[-70, 470, 440], [30, 432, 350], [118, 404, 285], [200, 384, 230], [272, 366, 182], [336, 352, 142], [392, 340, 108], [440, 330, 80], [480, 321, 58]];
+  const dry = (x) => (x < 560 ? 333 + 0.085 * Math.pow(560 - x, 1.25) : 333);
+  const veg = (x) => 331 + Math.max(0, 540 - x) * 0.2;
+  const palms = [[-70, 440], [30, 350], [118, 285], [200, 230], [272, 182], [336, 142], [392, 108], [440, 80], [480, 58]].map(([x, h]) => [x, veg(x) + h * 0.03, h]);
   return {
     HY,
     cx: 560,
@@ -970,8 +970,8 @@ SCENES.f = (() => {
     mid(sr) {
       let s = '';
       // dry upper beach
-      s += `<path d="${band((x) => veg(x) - 4, (x) => dry(x) + 5 + 0.03 * (dry(x) - HY), -220, 546)}" fill="#C8B58D"/>`;
-      s += `<path d="${band((x) => veg(x) - 4, (x) => dry(x) - 0.02 * (dry(x) - HY), -220, 546)}" fill="#E9D9B5"/>`;
+      s += `<path d="${band((x) => veg(x) - 2, (x) => dry(x) + 5 + 0.03 * (dry(x) - HY), -220, 546)}" fill="#C8B58D"/>`;
+      s += `<path d="${band((x) => veg(x) - 2, (x) => dry(x) - 0.02 * (dry(x) - HY), -220, 546)}" fill="#E9D9B5"/>`;
       // sky sheen on the wet flat
       for (let i = 0; i < 22; i++) {
         const y = 345 + 560 * Math.pow(sr(), 0.9);
@@ -1005,7 +1005,7 @@ SCENES.f = (() => {
       }
       s += `<path d="${rip}" fill="none" stroke="#7d6b4f" stroke-width="2" stroke-opacity=".28" stroke-linecap="round"/>`;
       // undergrowth and palms
-      s += `<path d="${band((x) => veg(x) - 22 - 0.42 * (veg(x) - HY), veg, -220, 548)}" fill="#356B49"/>`;
+      s += `<path d="${band((x) => veg(x) - (22 + 0.42 * (veg(x) - HY)) * clamp((540 - x) / 90, 0, 1), veg, -220, 548)}" fill="#356B49"/>`;
       s += bushes(sr, veg, 540, -230, { HY }, { base: 7, k: 0.36 });
       for (let i = palms.length - 1; i >= 0; i--) {
         const [x, y, h] = palms[i];
@@ -1174,7 +1174,7 @@ SCENES.j = (() => {
     clouds: 'wisp',
     foamK: 1.8,
     frames: { 'heavy-2': { x: 100 }, 'medium-2': { x: 260 }, 'light-2': { x: 30 } },
-    sacks: [1070, 720],
+    sacks: [990, 700],
   };
 })();
 
@@ -1412,7 +1412,7 @@ function placeLitter(id, S, level, crop, r) {
   const add = (type, sampler, mul = 1) => {
     for (let tries = 0; tries < 400; tries++) {
       const [x, y] = sampler(tries);
-      const s = itemScale(S, y) * SIZE[type] * mul;
+      const s = itemScale(S, y) * SIZE[type] * mul * (level === 'heavy' ? 1.08 : 1);
       const rad = 46 * s * (type === 'cap' || type === 'fragment' ? 0.3 : type === 'tyre' ? 1.6 : 1);
       const tight = tries < 120 ? 0.55 : tries < 260 ? 0.35 : 0.18;
       if (fits(x, y, rad, tight)) {
