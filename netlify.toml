@@ -1,0 +1,13 @@
+# Netlify reads this file, so nothing needs to be typed into the build settings.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Built files have a fingerprint in their name, so browsers may keep them.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

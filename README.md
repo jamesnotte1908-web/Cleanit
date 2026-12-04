@@ -19,6 +19,16 @@ Other commands:
 | `npm run make:photos` | Regenerate the sample pictures in `public/photos/` |
 | `npm run make:icons` | Regenerate the app icons in `public/icons/` |
 
+## Host it on Netlify
+
+The repo is ready for Netlify: `netlify.toml` sets the build command (`npm run build`), the publish folder (`dist`) and the Node version.
+
+1. In Netlify choose **Add new site**, then **Import an existing project**, then **GitHub**.
+2. Allow Netlify to see the `Cleanit` repository and pick it.
+3. Leave the build settings as they are filled in and press **Deploy**.
+
+Every push to the branch redeploys the site. On the hosted site the map background, "Use my location" and the share button all work, because it is served over HTTPS.
+
 ## The demo walkthrough
 
 1. Welcome, then profile setup: first name (photo optional), pick your community, verify by phone code.
