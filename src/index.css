@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Sand: surfaces */
+  --color-sand-50: #fbf8f1;
+  --color-sand-100: #f4eddf;
+  --color-sand-200: #e9ddc6;
+  --color-sand-300: #d8c7a5;
+  --color-sand-400: #b9a37a;
+
+  /* Ink: text. ink-2 is the lightest that small text may use. */
+  --color-ink: #102a33;
+  --color-ink-2: #40565d;
+
+  /* Sea: actions */
+  --color-sea-50: #e8f4f5;
+  --color-sea-100: #cfe8ea;
+  --color-sea-200: #a3d2d7;
+  --color-sea-600: #0f7281;
+  --color-sea-700: #0b5c6b;
+  --color-sea-800: #0a4753;
+  --color-sea-900: #08343d;
+
+  /* Coral: litter and warnings */
+  --color-coral-50: #fcebe5;
+  --color-coral-100: #f8d3c7;
+  --color-coral-300: #f0a58f;
+  --color-coral-500: #dd6a48;
+  --color-coral-600: #c8401f;
+  --color-coral-700: #a33217;
+
+  /* Sun: scheduled */
+  --color-sun-50: #fdf4d9;
+  --color-sun-100: #fae7ae;
+  --color-sun-500: #e9a91f;
+  --color-sun-700: #7a5200;
+
+  /* Leaf: cleaned */
+  --color-leaf-50: #e4f2e8;
+  --color-leaf-100: #c9e5d1;
+  --color-leaf-600: #2f7d4f;
+  --color-leaf-700: #23633d;
+}
+
+/* In the base layer so Tailwind's utility classes always win over these defaults. */
+@layer base {
+  html {
+    /* Slightly larger than the browser default: this is read outdoors, often without glasses. */
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-sand-200);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sea-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Keep Leaflet's own stacking inside the map box so sheets and bars sit above it. */
+.map-box {
+  isolation: isolate;
+  background: var(--color-sea-100);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-sea-100);
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+.pin {
+  background: none;
+  border: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.rise {
+  animation: rise 0.28s ease-out both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-up {
+  animation: sheet-up 0.25s ease-out both;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+.scan {
+  animation: scan 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .sheet-up,
+  .scan {
+    animation: none;
+  }
+}
