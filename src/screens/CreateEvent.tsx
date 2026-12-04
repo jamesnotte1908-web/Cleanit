@@ -24,13 +24,14 @@ export default function CreateEvent() {
 
   const tomorrow = new Date()
   tomorrow.setDate(tomorrow.getDate() + 1)
+  // When tomorrow is already Saturday or Sunday, show that day once, as "Tomorrow".
   const quickDates = [
     { label: 'Tomorrow', value: toDateInput(tomorrow) },
     { label: 'Saturday', value: toDateInput(next(6)) },
     { label: 'Sunday', value: toDateInput(next(0)) },
-  ]
+  ].filter((q, i, all) => all.findIndex((other) => other.value === q.value) === i)
 
-  const [date, setDate] = useState(quickDates[1].value)
+  const [date, setDate] = useState(toDateInput(next(6)))
   const [time, setTime] = useState('08:00')
   const [meetingPoint, setMeetingPoint] = useState('')
   const [withChat, setWithChat] = useState(true)

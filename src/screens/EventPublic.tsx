@@ -72,7 +72,11 @@ export default function EventPublic() {
     if (name.length < 2) return
     joinEvent(event!.id, name, false)
     const next = { ...guest, [event!.id]: name }
-    localStorage.setItem(GUEST_KEY, JSON.stringify(next))
+    try {
+      localStorage.setItem(GUEST_KEY, JSON.stringify(next))
+    } catch {
+      // Storage blocked: the visitor is still counted for this visit.
+    }
     setGuest(next)
     setAsking(false)
   }

@@ -69,7 +69,7 @@ export default function Cleanups() {
                 <li key={spot.id} className="flex items-center gap-3 p-3">
                   <img src={spot.photos[0]?.src} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold">{spot.name}</p>
+                    <p className="leading-snug font-bold">{spot.name}</p>
                     <p className="text-ink-2">Needs {fmtRange(spotEstimate(db, spot).people)} people</p>
                   </div>
                   <LinkButton to={`/spot/${spot.id}/plan`} small variant="secondary">

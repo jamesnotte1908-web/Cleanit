@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { TabsLayout, TaskLayout } from './components/Shell'
 import { Toaster } from './components/ui'
 import Chat from './screens/Chat'
@@ -26,10 +26,16 @@ function ScrollToTop() {
   return null
 }
 
-/* Hash routes, so the app and its public event links work from any static host. */
+/*
+ * Hash routes, so the app and its public event links work from any static host.
+ * VITE_ROUTER=memory keeps routes out of the address bar, for hosts that embed
+ * the app in a frame and do not allow it to change the URL.
+ */
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : HashRouter
+
 export default function App() {
   return (
-    <HashRouter>
+    <Router>
       <ScrollToTop />
       <Routes>
         <Route path="/welcome" element={<Welcome />} />
@@ -57,6 +63,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toaster />
-    </HashRouter>
+    </Router>
   )
 }
